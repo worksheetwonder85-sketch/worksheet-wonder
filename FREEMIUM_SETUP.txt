@@ -1,0 +1,111 @@
+WORKSHEET WONDER — FREEMIUM (1 FREE PER TOPIC) + RAZORPAY SETUP
+================================================================
+What this does:
+  - The FIRST worksheet of every topic stays FREE (direct download).
+  - Every other worksheet shows a lock + "Buy Pack" button.
+  - The button opens YOUR Razorpay Payment Link for that grade's pack.
+  - After payment, YOU send the pack download link manually
+    (email / WhatsApp). Razorpay notifies you of every payment.
+
+Files in this zip (extract over your project folder, same as before):
+  assets/js/freemium.js              the freemium logic + your link config
+  tools/build-grade-filelist.mjs     helper: lists each grade's PDFs
+  FREEMIUM_SETUP.txt                 this file
+
+----------------------------------------------------------------
+STEP 1 — EXTRACT
+  Extract this zip over your project folder
+  (C:\Users\erpri\OneDrive\Desktop\worksheet wonder), allow overwrite.
+
+----------------------------------------------------------------
+STEP 2 — RAZORPAY ACCOUNT (one time, ~10 min + KYC wait)
+  1. Go to razorpay.com -> Sign Up (use your email).
+  2. Complete KYC: PAN card, bank account (for payouts), address proof.
+  3. Razorpay usually activates the account in 1-2 days.
+     You can create Payment Links while activation is pending.
+
+----------------------------------------------------------------
+STEP 3 — CREATE 8 PAYMENT LINKS
+  In Razorpay dashboard: Payment Links -> Create Payment Link (x8):
+    1. "Worksheet Wonder - Preschool Pack"      Amount: Rs 149
+    2. "Worksheet Wonder - Kindergarten Pack"   Amount: Rs 149
+    3. "Worksheet Wonder - Grade 1 Pack"        Amount: Rs 149
+    4. "Worksheet Wonder - Grade 2 Pack"        Amount: Rs 149
+    5. "Worksheet Wonder - Grade 3 Pack"        Amount: Rs 149
+    6. "Worksheet Wonder - Grade 4 Pack"        Amount: Rs 149
+    7. "Worksheet Wonder - Grade 5 Pack"        Amount: Rs 149
+    8. "Worksheet Wonder - Grade 6 Pack"        Amount: Rs 149
+  (Optional 9th: "Worksheet Wonder - All Access" Rs 399.)
+  Turn ON "collect customer email + phone" on each link so you
+  know where to send the pack. Copy each link URL.
+
+  Suggested pricing (change as you like):
+    Single grade pack: Rs 149 | All-access: Rs 399
+
+----------------------------------------------------------------
+STEP 4 — PASTE THE LINKS INTO freemium.js
+  Open assets/js/freemium.js in VS Code. At the top, fill in:
+    'preschool': 'https://rzp.io/rzp/your-link-1',
+    'kindergarten': 'https://rzp.io/rzp/your-link-2',
+    ... etc for grade1..grade6, and 'all' if you made one.
+  Also fill in packPrice (149), whatsapp number, supportEmail.
+  Save.
+
+----------------------------------------------------------------
+STEP 5 — ADD THE SCRIPT TO YOUR PAGES (one PowerShell command)
+  In PowerShell, from your project folder, run:
+
+  Get-ChildItem -Path . -Filter *.html -Recurse | ForEach-Object {
+    $t = Get-Content $_.FullName -Raw
+    if ($t -match 'assets/js/main\.js' -and $t -notmatch 'assets/js/freemium\.js') {
+      $t = $t -replace '(<script[^>]*assets/js/main\.js[^>]*></script>)',
+        ('$1' + "`r`n" + '    <script src="assets/js/freemium.js"></script>')
+      Set-Content $_.FullName $t -NoNewline
+      Write-Host "patched:" $_.Name
+    }
+  }
+
+  This adds freemium.js right after main.js in every page that
+  needs it. (If a page shows "patched" twice, run it only once.)
+
+----------------------------------------------------------------
+STEP 6 — PREPARE THE 8 DELIVERY FOLDERS (one time)
+  You deliver packs manually, so set this up once:
+  1. In PowerShell, from your project folder:
+       node tools/build-grade-filelist.mjs
+     This creates tools/grade-filelists/<grade>.txt (PDF list per grade).
+  2. Create 8 folders in Google Drive, one per grade
+     ("WW - Preschool Pack", "WW - Kindergarten Pack", ...).
+  3. Copy each grade's PDFs into its folder (use the .txt list).
+  4. Set each folder to "Anyone with the link can view".
+  Keep these 8 links handy (notes app / sheet).
+
+----------------------------------------------------------------
+STEP 7 — HOW EACH ORDER WORKS (your 1-minute routine)
+  1. Buyer clicks Buy -> pays on Razorpay.
+  2. Razorpay emails/SMSes YOU the payment + buyer's phone/email.
+  3. You WhatsApp/email them that grade's Google Drive folder link.
+  Done. No website changes needed per order.
+
+----------------------------------------------------------------
+STEP 8 — PUSH (when Netlify deploys are back)
+  Your Netlify credits are paused right now, so:
+    git add -A
+    git commit -m "freemium: 1 free per topic, Razorpay buy buttons"
+    git push
+  ...but only AFTER your Netlify billing cycle resets, or the
+  deploy will stay paused. Test on the Netlify preview first.
+
+----------------------------------------------------------------
+NOTES
+  - Answer keys stay FREE (they tease the quality).
+  - The lock is a "soft gate": PDF files are static, so a very
+    determined visitor could guess a URL. This is normal for this
+    model (even big worksheet sites work this way) — the payment
+    step is what 99% of buyers will use.
+  - The old Shop/Cart pages still show USD placeholder products.
+    Leave them for now; the Buy buttons bypass the cart and go
+    straight to Razorpay. We can rewire or hide Shop later.
+  - To change the free worksheet of a topic later, just move that
+    worksheet to the top of its topic group in database.js.
+================================================================

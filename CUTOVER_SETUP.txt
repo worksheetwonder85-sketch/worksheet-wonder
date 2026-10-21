@@ -1,0 +1,160 @@
+WORKSHEET WONDER — WEBSITE CUTOVER TO GUMROAD (paid files OFF the site) — v2
+========================================================================
+What this does:
+  - Buy buttons on the website now open your GUMROAD products
+    (links already filled into assets/js/freemium.js).
+  - The first worksheet of every topic stays FREE on the site
+    (69 free samples) — and ALL answer keys stay too (76 files).
+    Total staying on the website: 145 PDFs.
+  - Every PAID worksheet PDF is MOVED off the website into a
+    backup folder next to your project (..\ww-paid-backup).
+    Moved, never deleted — and GitHub history keeps them too.
+    That includes the 278 combined pack PDFs (like addition.pdf)
+    that the old Freebies page used to give away free.
+  - The Freebies page is REPLACED by a samples-only version:
+    it shows just the 69 free sample worksheets (one per topic),
+    each labeled FREE SAMPLE, plus a "Want the complete pack?"
+    banner that sends buyers to your Gumroad store.
+  - After this cutover, Gumroad holds the only selling copies.
+    Nobody can download a paid worksheet from your website,
+    because the file is simply not there any more.
+
+Files in this zip (extract over your project folder):
+  freebies.html                      NEW samples-only Freebies page
+  assets/js/freemium.js              freemium logic + Gumroad links (filled)
+  tools/remove-paid-pdfs.ps1         moves the paid PDFs into the backup folder
+  tools/build-grade-filelist.mjs     helper: lists each grade's PDFs (unchanged)
+  keep-list.txt                      snapshot: the 145 PDFs that STAY
+                                     (69 free first-per-topic + 76 answer keys)
+  move-list.txt                      snapshot: the 2,992 PDFs that MOVE OUT
+                                     (paid singles + the 278 combined packs)
+  CUTOVER_SETUP.txt                  this file
+
+----------------------------------------------------------------
+STEP 0 — ⚠️ WARNING: DO NOT PUSH YET — READ THIS FIRST
+  Do steps 1–4 now if you like, but do NOT do step 5 (git push)
+  until BOTH of these are true:
+    1. Finch confirms your 9 Gumroad products are PUBLISHED
+       (right now they are drafts — the Buy buttons would lead
+       to pages that cannot sell yet).
+    2. Your Netlify credits are back (deploys unpaused) —
+       otherwise the push uploads but the site does not update.
+  Finch will tell you clearly when both are done.
+
+----------------------------------------------------------------
+STEP 1 — EXTRACT
+  1. Extract this zip over your project folder
+     (C:\Users\erpri\OneDrive\Desktop\worksheet wonder).
+  2. Allow overwrite / replace files when Windows asks.
+  3. Check these are now in your project:
+       freebies.html            (replaced — samples-only version)
+       assets\js\freemium.js
+       tools\remove-paid-pdfs.ps1
+
+----------------------------------------------------------------
+STEP 2 — ADD THE SCRIPT TO YOUR PAGES (one PowerShell command)
+  Skip this step if you already ran it for the earlier freemium
+  pack — running it again is harmless (it checks first), but
+  once is enough.
+  In PowerShell, from your project folder, run:
+
+  Get-ChildItem -Path . -Filter *.html -Recurse | ForEach-Object {
+    $t = Get-Content $_.FullName -Raw
+    if ($t -match 'assets/js/main\.js' -and $t -notmatch 'assets/js/freemium\.js') {
+      $t = $t -replace '(<script[^>]*assets/js/main\.js[^>]*></script>)',
+        ('$1' + "`r`n" + '    <script src="assets/js/freemium.js"></script>')
+      Set-Content $_.FullName $t -NoNewline
+      Write-Host "patched:" $_.Name
+    }
+  }
+
+  This adds freemium.js right after main.js in every page that
+  needs it. (If a page shows "patched" twice, run it only once.)
+  Note: it will also patch the NEW freebies.html — that is fine
+  and wanted; freemium.js does not change the samples page.
+
+----------------------------------------------------------------
+STEP 3 — MOVE THE PAID PDFs OFF THE WEBSITE
+  In PowerShell, from your project folder, run:
+
+       powershell -ExecutionPolicy Bypass -File tools\remove-paid-pdfs.ps1
+
+  1. The script FIRST prints a summary and moves NOTHING yet:
+       PDFs found under assets\pdf\ : 3137
+       KEEP on website : 145  (69 free first-per-topic + 76 answer keys)
+       MOVE to backup  : 2992
+     (Small differences are fine if the catalog changed since
+     this pack was made — the script reads the CURRENT
+     database.js. The snapshot files keep-list.txt and
+     move-list.txt in your project folder show the same split.)
+  2. Check the numbers look right. Then press Enter to move.
+     (Close the window or press Ctrl+C to cancel — nothing has
+     been touched yet.)
+  3. Wait for "Done. Moved: 2992 ...". The script writes a log
+     (moved-files-<date>.txt) into the backup folder listing
+     every file it moved.
+  Your PDFs are SAFE, in three places:
+     - the backup folder ..\ww-paid-backup (moved copies),
+     - your GitHub history (every pushed version),
+     - Gumroad (the selling copies, already uploaded).
+
+----------------------------------------------------------------
+STEP 4 — SPOT CHECK (optional, on your PC, before pushing)
+  1. Open any topic page from your local project files
+     (for example via VS Code Live Server or by opening the
+     topic's HTML file).
+  2. The FIRST worksheet of the topic: downloads free, as before.
+  3. The SECOND worksheet: shows 🔒 PREMIUM and a
+     "Buy Pack · $19" button that opens the grade's Gumroad page.
+  4. Its answer key (if the topic has one): still downloads free.
+  5. Open freebies.html: it shows ONLY the 69 free samples
+     (subject tabs at the top still work), each card says
+     FREE SAMPLE, and the dark "Want the complete pack?"
+     banner links to Gumroad. No combined pack downloads remain.
+
+----------------------------------------------------------------
+STEP 5 — PUSH (only when Step 0's two conditions are met!)
+  In PowerShell, from your project folder:
+       git add -A
+       git commit -m "cutover: paid worksheets via Gumroad, files off site"
+       git push
+  Netlify will then rebuild the site automatically.
+
+----------------------------------------------------------------
+STEP 6 — VERIFY ON THE LIVE SITE (after the deploy finishes)
+  1. Open worksheetwonder.site and any topic page.
+  2. First worksheet of the topic downloads free. ✔
+  3. A paid worksheet shows the Buy button, and the button
+     opens Gumroad. ✔
+  4. Take one paid worksheet's OLD direct address (pick any
+     line from move-list.txt, e.g. worksheetwonder.site/ +
+     the path) and open it: it must say 404 / not found. ✔
+  5. Take one old COMBINED PACK address — for example
+     worksheetwonder.site/assets/pdf/addition.pdf — and open
+     it: it must ALSO say 404 / not found. ✔
+     Those two 404s are the proof the paid files (singles and
+     combined packs) are off the site.
+  6. Open the Freebies page: it shows samples only — 69 free
+     sample cards, subject tabs working, Gumroad banner at
+     the bottom of the grid. ✔
+
+----------------------------------------------------------------
+NOTES
+  - Prices on the buttons: grade packs $19, all-access $59,
+    matching Gumroad. (Set in freemium.js: packPrice 19,
+    allAccessPrice 59, currency '$'.)
+  - Optional, later: a Razorpay UPI link for Indian buyers.
+    freemium.js has an empty 'upiLink' setting — if you ever
+    fill it in, a small "In India? Pay by UPI" link appears
+    under the Buy button on premium worksheet pages. Empty = hidden.
+  - 'whatsapp' and 'supportEmail' in freemium.js are still blank,
+    as before — they are only used if a grade link is ever
+    missing, and all 9 Gumroad links are filled in.
+  - To change which worksheet of a topic is the free one, move
+    that worksheet to the top of its topic group in database.js
+    — then re-run remove-paid-pdfs.ps1 (it recomputes live) and
+    ask Finch to refresh the samples on the Freebies page.
+  - The old Shop/Cart pages still show placeholder products.
+    Leave them for now; Buy buttons bypass the cart and go
+    straight to Gumroad.
+========================================================================
