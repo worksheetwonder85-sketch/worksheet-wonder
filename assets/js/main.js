@@ -1,3 +1,13 @@
+/* Google Analytics 4 — Worksheet Wonder (Measurement ID: G-FQS2303SB4). */
+(function () {
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=G-FQS2303SB4';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+})();
 /* ============================================================
    Worksheet Wonder — main.js (shared site behavior)
    Loaded by data-driven pages alongside database.js.
