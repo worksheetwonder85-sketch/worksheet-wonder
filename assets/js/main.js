@@ -151,7 +151,8 @@
                 e.preventDefault();
                 var input = form.querySelector('input[type="email"]');
                 if (input && input.value) {
-                    form.innerHTML = '<div class="alert alert-success mb-0">🎉 You are subscribed! Check your inbox for a welcome gift.</div>';
+                    form.innerHTML = '<div class="alert alert-info mb-0">Thanks! Email updates are not set up yet — free worksheets are on the <a href="freebies.html">Freebies page</a>.</div>';
+                    //form.innerHTML = '<div class="alert alert-success mb-0">🎉 You are subscribed! Check your inbox for a welcome gift.</div>';
                 }
             });
         });

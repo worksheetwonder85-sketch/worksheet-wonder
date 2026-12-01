@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart | Worksheet Wonder</title>
-    <meta name="description" content="View your Worksheet Wonder shopping cart and proceed to checkout for printable digital products.">
+    <meta name="description" content="View your Worksheet Wonder shopping cart. Payment is taken securely in our store.">
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -135,11 +135,11 @@ for(var i=0;i<els.length;i++){if(els[i].getAttribute('href').toLowerCase()===p){
                         
                         <div class="d-flex justify-content-between mb-3">
                             <span class="text-muted">Subtotal</span>
-                            <span class="fw-bold" id="cart-subtotal">$0.00</span>
+                            <span class="fw-bold" id="cart-subtotal">₹0.00</span>
                         </div>
                         <div class="d-flex justify-content-between mb-3">
                             <span class="text-muted">Tax (18% GST)</span>
-                            <span class="fw-bold" id="cart-tax">$0.00</span>
+                            <span class="fw-bold" id="cart-tax">₹0.00</span>
                         </div>
                         <div class="d-flex justify-content-between mb-4 border-bottom pb-3">
                             <span class="text-muted">Delivery</span>
@@ -148,7 +148,7 @@ for(var i=0;i<els.length;i++){if(els[i].getAttribute('href').toLowerCase()===p){
                         
                         <div class="d-flex justify-content-between mb-4 align-items-center">
                             <span class="h5 fw-bold mb-0">Total</span>
-                            <span class="h3 fw-bold text-primary mb-0" id="cart-total">$0.00</span>
+                            <span class="h3 fw-bold text-primary mb-0" id="cart-total">₹0.00</span>
                         </div>
                         
                         <div class="input-group mb-4">
@@ -156,10 +156,14 @@ for(var i=0;i<els.length;i++){if(els[i].getAttribute('href').toLowerCase()===p){
                             <button class="btn btn-outline-secondary" type="button">Apply</button>
                         </div>
 
-                        <a href="checkout.html" class="btn btn-rainbow btn-lg w-100 fw-bold shadow-sm">Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i></a>
+                        <div class="alert alert-info border-0 bg-light small mb-4">
+                            <i class="bi bi-info-circle-fill text-primary me-2"></i> Checkout on this site is being set up — payment is taken securely in our Gumroad store. No card details are entered on this site.
+                        </div>
+
+                        <a href="https://worksheetwonder.gumroad.com/" target="_blank" rel="noopener" class="btn btn-rainbow btn-lg w-100 fw-bold shadow-sm">Buy on Gumroad <i class="bi bi-arrow-right ms-1"></i></a>
                         
                         <div class="text-center mt-3">
-                            <small class="text-muted"><i class="bi bi-lock-fill text-success"></i> Secure Checkout Process</small>
+                            <small class="text-muted"><i class="bi bi-lock-fill text-success"></i> Secure payment in our Gumroad store</small>
                         </div>
                     </div>
                 </div>
@@ -277,6 +281,5 @@ for(var i=0;i<els.length;i++){if(els[i].getAttribute('href').toLowerCase()===p){
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/freemium.js"></script>
 </body>
 </html>

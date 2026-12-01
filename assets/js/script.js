@@ -2,7 +2,7 @@
    Worksheet Wonder — script.js
    Shared behavior for content & account pages (no database).
    Includes: nav state, back-to-top, footer year, AOS guard,
-   newsletter, contact form, demo auth, demo cart & checkout.
+   newsletter, contact form, demo auth, demo cart (no checkout on this site).
    ============================================================ */
 (function () {
     'use strict';
@@ -62,7 +62,7 @@
                 e.preventDefault();
                 var input = form.querySelector('input[type="email"]');
                 if (input && input.value) {
-                    form.innerHTML = '<div class="alert alert-success mb-0">🎉 You are subscribed! Check your inbox for a welcome gift.</div>';
+                    form.innerHTML = '<div class="alert alert-info mb-0">Thanks! Email updates are not set up yet — free worksheets are on the <a href="freebies.html">Freebies page</a>.</div>';
                 }
             });
         });
@@ -98,7 +98,7 @@
         });
     }
 
-    /* ---------- Demo cart & checkout ---------- */
+    /* ---------- Cart (stored in the visitor’s own browser only) ---------- */
     function cart() { return store('ww_cart') || []; }
     function saveCart(c) { store('ww_cart', c); renderCartCount(); }
     function renderCartCount() {
@@ -107,7 +107,7 @@
         });
     }
     /* ---------- Cart page table (cart.html) ---------- */
-    function money(n) { return '$' + n.toFixed(2); }
+    function money(n) { return '₹' + n.toFixed(2); }
     function renderCartTable() {
         var tbody = document.getElementById('cart-tbody');
         if (!tbody) return;
@@ -172,12 +172,8 @@
             });
         }
         renderCartTable();
-        var co = document.getElementById('checkout-form');
-        if (co) co.addEventListener('submit', function (e) {
-            e.preventDefault();
-            saveCart([]);
-            co.innerHTML = '<div class="alert alert-success">🎉 Order placed! A download link has been sent to your email.</div>';
-        });
+        /* 30 Nov 2026: the fake order-confirmation handler was removed.
+           There is no checkout on this site — buying happens in the store. */
     }
 
     // "Add to cart" buttons anywhere
